@@ -78,194 +78,228 @@ public class AddressBook {
 			contactList.stream().forEach(System.out::println);
 	}
 
+	
 	// Return all contacts - UC8
 	public List<Person> getContacts() {
 		return contactList;
 	}
-
-	// UC-13
+	
+	//UC-13
 	// Write contacts to file
 	public void writeContactsToFile() {
 
-		try (FileWriter writer = new FileWriter("addressbook.txt")) {
+	    try (FileWriter writer = new FileWriter("addressbook.txt")) {
 
-			contactList.forEach(person -> {
-				try {
-					writer.write(person.toString() + "\n");
-				} catch (IOException e) {
-					e.printStackTrace();
-				}
-			});
+	        contactList.forEach(person -> {
+	            try {
+	                writer.write(person.toString() + "\n");
+	            } catch (IOException e) {
+	                e.printStackTrace();
+	            }
+	        });
 
-			System.out.println("Contacts written to file");
+	        System.out.println("Contacts written to file");
 
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
+	    } catch (IOException e) {
+	        e.printStackTrace();
+	    }
 	}
-
+	
 	// Read contacts from file
 	public void readContactsFromFile() {
 
-		try (BufferedReader reader = new BufferedReader(new FileReader("addressbook.txt"))) {
+	    try (BufferedReader reader = new BufferedReader(new FileReader("addressbook.txt"))) {
 
-			String line;
+	        String line;
 
-			while ((line = reader.readLine()) != null) {
-				System.out.println(line);
-			}
+	        while ((line = reader.readLine()) != null) {
+	            System.out.println(line);
+	        }
 
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
+	    } catch (IOException e) {
+	        e.printStackTrace();
+	    }
 	}
-
-	// UC-14
+	
+	//UC-14
 	// Write contacts to CSV file
 	public void writeContactsToCSV() {
 
-		try (CSVWriter writer = new CSVWriter(new FileWriter("addressbook.csv"))) {
+	    try (CSVWriter writer = new CSVWriter(new FileWriter("addressbook.csv"))) {
 
-			for (Person person : contactList) {
+	        for (Person person : contactList) {
 
-				String[] data = { person.getFirstName(), person.getLastName(), person.getAddress(), person.getCity(),
-						person.getState(), person.getZip(), person.getPhoneNumber(), person.getEmail() };
+	            String[] data = {
+	                    person.getFirstName(),
+	                    person.getLastName(),
+	                    person.getAddress(),
+	                    person.getCity(),
+	                    person.getState(),
+	                    person.getZip(),
+	                    person.getPhoneNumber(),
+	                    person.getEmail()
+	            };
 
-				writer.writeNext(data);
-			}
+	            writer.writeNext(data);
+	        }
 
-			System.out.println("Contacts written to CSV file");
+	        System.out.println("Contacts written to CSV file");
 
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
+	    } catch (Exception e) {
+	        e.printStackTrace();
+	    }
 	}
-
+	
 	// Read contacts from CSV file
 	public void readContactsFromCSV() {
 
-		try (CSVReader reader = new CSVReader(new FileReader("addressbook.csv"))) {
+	    try (CSVReader reader = new CSVReader(new FileReader("addressbook.csv"))) {
 
-			String[] line;
+	        String[] line;
 
-			while ((line = reader.readNext()) != null) {
+	        while ((line = reader.readNext()) != null) {
 
-				System.out.println(String.join(" | ", line));
-			}
+	            System.out.println(String.join(" | ", line));
+	        }
 
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
+	    } catch (Exception e) {
+	        e.printStackTrace();
+	    }
 	}
-
-	// UC 15
+	
+	//UC 15
 	// Write contacts to JSON file
 	public void writeContactsToJSON() {
 
-		ObjectMapper mapper = new ObjectMapper();
+	    ObjectMapper mapper = new ObjectMapper();
 
-		try {
+	    try {
 
-			mapper.writeValue(new File("addressbook.json"), contactList);
+	        mapper.writeValue(new File("addressbook.json"), contactList);
 
-			System.out.println("Contacts written to JSON file");
+	        System.out.println("Contacts written to JSON file");
 
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
+	    } catch (IOException e) {
+	        e.printStackTrace();
+	    }
 	}
-
+	
 	// Read contacts from JSON file
 	public void readContactsFromJSON() {
 
-		ObjectMapper mapper = new ObjectMapper();
+	    ObjectMapper mapper = new ObjectMapper();
 
-		try {
+	    try {
 
-			List<Person> persons = mapper.readValue(new File("addressbook.json"), new TypeReference<List<Person>>() {
-			});
+	        List<Person> persons = mapper.readValue(
+	                new File("addressbook.json"),
+	                new TypeReference<List<Person>>() {}
+	        );
 
-			persons.forEach(System.out::println);
+	        persons.forEach(System.out::println);
 
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
+	    } catch (IOException e) {
+	        e.printStackTrace();
+	    }
 	}
-
-	// UC 17
+	
+	//UC 17
 	// Add contact to database
 	public void addContactToDatabase(Person person) {
 
-		String sql = "INSERT INTO person_contact(first_name,last_name,address,city,state,zip,phone,email) VALUES (?,?,?,?,?,?,?,?)";
+	    String sql = "INSERT INTO person_contact(first_name,last_name,address,city,state,zip,phone,email) VALUES (?,?,?,?,?,?,?,?)";
 
-		try (Connection connection = DatabaseConnection.getConnection();
-				PreparedStatement statement = connection.prepareStatement(sql)) {
+	    try (Connection connection = DatabaseConnection.getConnection();
+	         PreparedStatement statement = connection.prepareStatement(sql)) {
 
-			statement.setString(1, person.getFirstName());
-			statement.setString(2, person.getLastName());
-			statement.setString(3, person.getAddress());
-			statement.setString(4, person.getCity());
-			statement.setString(5, person.getState());
-			statement.setString(6, person.getZip());
-			statement.setString(7, person.getPhoneNumber());
-			statement.setString(8, person.getEmail());
+	        statement.setString(1, person.getFirstName());
+	        statement.setString(2, person.getLastName());
+	        statement.setString(3, person.getAddress());
+	        statement.setString(4, person.getCity());
+	        statement.setString(5, person.getState());
+	        statement.setString(6, person.getZip());
+	        statement.setString(7, person.getPhoneNumber());
+	        statement.setString(8, person.getEmail());
 
-			statement.executeUpdate();
+	        statement.executeUpdate();
 
-			System.out.println("Contact added to database");
+	        System.out.println("Contact added to database");
 
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
+	    } catch (Exception e) {
+	        e.printStackTrace();
+	    }
 	}
-
-	// UC 18
+	
+	//UC 18
 	// Retrieve contacts from database
 	public void getContactsFromDatabase() {
 
-		String sql = "SELECT * FROM person_contact";
+	    String sql = "SELECT * FROM person_contact";
 
-		try (Connection connection = DatabaseConnection.getConnection();
-				PreparedStatement statement = connection.prepareStatement(sql);
-				ResultSet resultSet = statement.executeQuery()) {
+	    try (Connection connection = DatabaseConnection.getConnection();
+	         PreparedStatement statement = connection.prepareStatement(sql);
+	         ResultSet resultSet = statement.executeQuery()) {
 
-			while (resultSet.next()) {
+	        while (resultSet.next()) {
 
-				String firstName = resultSet.getString("first_name");
-				String lastName = resultSet.getString("last_name");
-				String city = resultSet.getString("city");
-				String phone = resultSet.getString("phone");
+	            String firstName = resultSet.getString("first_name");
+	            String lastName = resultSet.getString("last_name");
+	            String city = resultSet.getString("city");
+	            String phone = resultSet.getString("phone");
 
-				System.out.println(firstName + " " + lastName + " | " + city + " | " + phone);
-			}
+	            System.out.println(firstName + " " + lastName + " | " + city + " | " + phone);
+	        }
 
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
+	    } catch (Exception e) {
+	        e.printStackTrace();
+	    }
 	}
-
+	
 	// UC 19
 	// Update contact in database
 	public void updateContactInDatabase(String firstName, String newCity, String newPhone) {
 
-		String sql = "UPDATE person_contact SET city=?, phone=? WHERE first_name=?";
+	    String sql = "UPDATE person_contact SET city=?, phone=? WHERE first_name=?";
 
-		try (Connection connection = DatabaseConnection.getConnection();
-				PreparedStatement statement = connection.prepareStatement(sql)) {
+	    try (Connection connection = DatabaseConnection.getConnection();
+	         PreparedStatement statement = connection.prepareStatement(sql)) {
 
-			statement.setString(1, newCity);
-			statement.setString(2, newPhone);
-			statement.setString(3, firstName);
+	        statement.setString(1, newCity);
+	        statement.setString(2, newPhone);
+	        statement.setString(3, firstName);
 
-			int rows = statement.executeUpdate();
+	        int rows = statement.executeUpdate();
 
-			if (rows > 0)
-				System.out.println("Contact updated successfully");
-			else
-				System.out.println("Contact not found");
+	        if (rows > 0)
+	            System.out.println("Contact updated successfully");
+	        else
+	            System.out.println("Contact not found");
 
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
+	    } catch (Exception e) {
+	        e.printStackTrace();
+	    }
+	}
+	
+	//UC 20
+	// Delete contact from database
+	public void deleteContactFromDatabase(String firstName) {
+
+	    String sql = "DELETE FROM person_contact WHERE first_name=?";
+
+	    try (Connection connection = DatabaseConnection.getConnection();
+	         PreparedStatement statement = connection.prepareStatement(sql)) {
+
+	        statement.setString(1, firstName);
+
+	        int rows = statement.executeUpdate();
+
+	        if (rows > 0)
+	            System.out.println("Contact deleted successfully");
+	        else
+	            System.out.println("Contact not found");
+
+	    } catch (Exception e) {
+	        e.printStackTrace();
+	    }
 	}
 }

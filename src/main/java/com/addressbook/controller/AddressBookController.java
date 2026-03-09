@@ -3,12 +3,16 @@ package com.addressbook.controller;
 import java.util.List;
 
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.addressbook.model.Person;
 import com.addressbook.service.AddressBook;
 
 @RestController
+@RequestMapping("/contacts")
 public class AddressBookController {
 
 	private AddressBook addressBook = new AddressBook();
@@ -16,7 +20,7 @@ public class AddressBookController {
 	// Constructor
 	public AddressBookController() {
 
-		addressBook.addContact(new Person("Anupam", "Shukla", "Bhopal", "Bhopal", "MP", "462022", "9999999999",
+		addressBook.addContact(new Person("Vikash", "Prajapati", "Bhopal", "Bhopal", "MP", "462001", "9999999999",
 				"vikash@gmail.com"));
 
 		addressBook.addContact(
@@ -24,9 +28,18 @@ public class AddressBookController {
 	}
 
 	// Get all contacts
-	@GetMapping("/contacts")
+	@GetMapping
 	public List<Person> getContacts() {
 
 		return addressBook.getContacts();
+	}
+
+	// Add new contact
+	@PostMapping
+	public String addContact(@RequestBody Person person) {
+
+		addressBook.addContact(person);
+
+		return "Contact added successfully";
 	}
 }

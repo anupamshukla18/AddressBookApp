@@ -44,7 +44,9 @@ public class AddressBookMainApplication {
 			System.out.println("12. Sort Contacts by City");
 			System.out.println("13. Sort Contacts by State");
 			System.out.println("14. Sort Contacts by Zip");
-			System.out.println("15. Exit");
+			System.out.println("15. Write Contacts to File");
+			System.out.println("16. Read Contacts from File");
+			System.out.println("17. Exit");
 
 			System.out.print("Enter choice: ");
 			choice = scanner.nextInt();
@@ -216,37 +218,57 @@ public class AddressBookMainApplication {
 			case 11 -> {
 
 				// Sort contacts by name
-				addressBookMap.values().stream().flatMap(book -> book.getContacts().stream())
-						.sorted(Comparator.comparing(Person::getFirstName)).forEach(System.out::println);
+				addressBookMap.values().stream()
+						.flatMap(book -> book.getContacts().stream())
+						.sorted(Comparator.comparing(Person::getFirstName))
+						.forEach(System.out::println);
 			}
-
+			
 			case 12 -> {
 
-				// Sort contacts by city
-				addressBookMap.values().stream().flatMap(book -> book.getContacts().stream())
-						.sorted(Comparator.comparing(Person::getCity)).forEach(System.out::println);
+			    // Sort contacts by city
+			    addressBookMap.values().stream()
+			            .flatMap(book -> book.getContacts().stream())
+			            .sorted(Comparator.comparing(Person::getCity))
+			            .forEach(System.out::println);
 			}
-
+			
 			case 13 -> {
 
-				// Sort contacts by state
-				addressBookMap.values().stream().flatMap(book -> book.getContacts().stream())
-						.sorted(Comparator.comparing(Person::getState)).forEach(System.out::println);
+			    // Sort contacts by state
+			    addressBookMap.values().stream()
+			            .flatMap(book -> book.getContacts().stream())
+			            .sorted(Comparator.comparing(Person::getState))
+			            .forEach(System.out::println);
 			}
-
+			
 			case 14 -> {
 
-				// Sort contacts by zip
-				addressBookMap.values().stream().flatMap(book -> book.getContacts().stream())
-						.sorted(Comparator.comparing(Person::getZip)).forEach(System.out::println);
+			    // Sort contacts by zip
+			    addressBookMap.values().stream()
+			            .flatMap(book -> book.getContacts().stream())
+			            .sorted(Comparator.comparing(Person::getZip))
+			            .forEach(System.out::println);
+			}
+			
+			case 15 -> {
+
+			    addressBookMap.values().forEach(book ->
+			            book.writeContactsToFile());
 			}
 
-			case 15 -> System.out.println("Exiting Program");
+			case 16 -> {
+
+			    addressBookMap.values().forEach(book ->
+			            book.readContactsFromFile());
+			}
+			
+			case 17 -> System.out.println("Exiting Program");
 
 			default -> System.out.println("Invalid Choice");
 			}
 
-		} while (choice != 15);
+		} while (choice != 17);
 
 		scanner.close();
 	}

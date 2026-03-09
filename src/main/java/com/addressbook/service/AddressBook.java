@@ -2,13 +2,15 @@ package com.addressbook.service;
 
 import com.addressbook.model.Person;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 import java.util.Scanner;
 
 public class AddressBook {
 
 	// List to store contacts
-	ArrayList<Person> contactList = new ArrayList<>();
+	// List to store contacts
+	List<Person> contactList = new ArrayList<>();
 
 	// Method to add contact
 	public void addContact(Person person) {
@@ -69,6 +71,16 @@ public class AddressBook {
 		} else {
 
 			System.out.println("Contact not found");
+		}
+	}
+
+	// Display contacts
+	public void displayContacts() {
+
+		if (contactList.isEmpty()) {
+			System.out.println("No contacts available");
+		} else {
+			contactList.forEach(System.out::println);
 		}
 	}
 }
